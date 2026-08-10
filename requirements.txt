@@ -1,0 +1,23 @@
+# ATC AI — dépendances
+#
+# Tout est OPTIONNEL : le programme démarre même sans ces paquets (mode démo,
+# LLM de secours, saisie clavier). Installez ce dont vous avez besoin.
+
+# --- Cerveau ATC (fortement recommandé) ---
+anthropic>=0.40            # LLM Claude qui génère les instructions ATC
+
+# --- Simulateur ---
+# MSFS 2024 (Windows uniquement) :
+SimConnect>=0.4.26 ; sys_platform == "win32"
+# X-Plane : aucune dépendance (UDP natif, stdlib)
+
+# --- Audio (optionnel) ---
+SpeechRecognition>=3.10    # reconnaissance vocale (push-to-talk)
+pyttsx3>=2.90              # synthèse vocale (voix du contrôleur)
+# pyaudio est requis par SpeechRecognition pour l'accès au micro :
+#   Windows : pip install pipwin && pipwin install pyaudio
+#   Linux   : sudo apt install portaudio19-dev && pip install pyaudio
+#   macOS   : brew install portaudio && pip install pyaudio
+PyAudio>=0.2.11 ; sys_platform != "linux"
+
+# Tkinter (interface graphique) fait partie de la bibliothèque standard Python.

@@ -1,0 +1,25 @@
+# Configuration ATC AI — copiez en config.toml et adaptez.
+# Lancement : python -m atc_ai --config config.toml
+
+# Simulateur : "auto" | "msfs" | "xplane" | "demo"
+sim = "auto"
+xplane_host = "127.0.0.1"    # IP de la machine X-Plane (si distante)
+
+# Avion
+callsign = "FGKLM"
+aircraft_type = "A320"
+
+# LLM (Claude). Nécessite ANTHROPIC_API_KEY dans l'environnement, ou `ant auth login`.
+model = "claude-opus-5"
+effort = "low"               # low | medium | high — low = réponses ATC rapides
+
+# Audio (mettez false pour désactiver)
+stt_enabled = true
+tts_enabled = true
+stt_language = "en-US"       # langue de reconnaissance (phraséologie anglaise)
+stt_engine = "google"        # "google" (en ligne) | "sphinx" (hors ligne)
+tts_rate = 175               # débit de parole du contrôleur
+tts_voice = ""               # indice de nom de voix (ex. "english"), vide = défaut
+
+# Interface : "gui" (Tkinter) | "cli"
+ui = "gui"
